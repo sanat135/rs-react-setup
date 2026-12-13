@@ -99,3 +99,20 @@ and reduce unnecessary network usage.
 - React useEffect and cleanup functions.
 - Cancelling HTTP requests with AbortController.
 - Handling asynchronous operations.
+
+## 2026-12-13 — Weather dashboard UI and weather icons
+
+### Implemented
+
+- Added a responsive dark theme inspired by Apple Weather.
+- Added custom SVG weather icons.
+- Integrated weather codes from the Open-Meteo API.
+- Extracted the WeatherCard component.
+- Added dynamic weather descriptions.
+
+### Decisions
+
+- Used custom SVG icons instead of external icon libraries.
+- Kept weather code mapping inside WeatherIcon.
+- Separated weather presentation from application state.
+- Split SVG elements into smaller reusable components.
