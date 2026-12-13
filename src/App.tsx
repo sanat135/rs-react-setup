@@ -84,9 +84,12 @@ export function App() {
       {error && <p role="alert">{error}</p>}
 
       {search && temperature !== null && !loading && !error && (
-        <div>
-          <h2>{search.city}</h2>
-          <p>{formatTemperature(temperature, search.units)}</p>
+        <div className="weather-card">
+          <h2 className="weather-city">{search.city}</h2>
+
+          <p className="weather-temperature">{formatTemperature(temperature, search.units)}</p>
+
+          <p className="weather-description">Current temperature</p>
         </div>
       )}
     </main>
