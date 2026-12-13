@@ -37,3 +37,40 @@ I chose a dark interface inspired by Apple Weather.
 - Differences between useState and useReducer.
 - Custom hooks and reusable logic.
 - Mocking external API requests.
+
+## 2026-12-13 — Session 2: Weather API
+
+### Decision
+
+I chose Open-Meteo as the weather data provider.
+
+### Justification
+
+I chose to use real data from an API rather than a local file, because this allows the application to operate under conditions that closely resemble a real-world environment.
+
+### Concepts learned
+
+- Geocoding and geographic coordinates.
+- Fetching weather data using REST API.
+- Asynchronous requests and error handling.
+
+## 2026-12-13 — Session 2: Weather API
+
+### Decisions
+
+#### 1. Weather data provider
+
+I chose Open-Meteo because it does not require
+registration or an API key.
+
+#### 2. Error handling
+
+I chose try/catch to handle errors in one place
+and keep error handling organized.
+
+### Concepts learned
+
+- REST API requests.
+- Geocoding and geographic coordinates.
+- Asynchronous functions with async/await.
+- Error handling using try/catch.
