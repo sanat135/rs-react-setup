@@ -86,3 +86,16 @@ inside the SearchBar component using useState.
 
 I chose local state to reduce the number of props passed
 between components and keep form management simple
+
+## 2026-12-13 — Session 4: Weather fetching
+
+### Decision
+
+I chose AbortController to cancel previous weather requests
+and reduce unnecessary network usage.
+
+### Concepts learned
+
+- React useEffect and cleanup functions.
+- Cancelling HTTP requests with AbortController.
+- Handling asynchronous operations.
