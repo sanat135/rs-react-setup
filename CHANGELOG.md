@@ -74,3 +74,15 @@ and keep error handling organized.
 - Geocoding and geographic coordinates.
 - Asynchronous functions with async/await.
 - Error handling using try/catch.
+
+## 2026-12-13 — Session 3: Search component
+
+### Decision
+
+I chose to manage the city input and temperature units
+inside the SearchBar component using useState.
+
+### Justification
+
+I chose local state to reduce the number of props passed
+between components and keep form management simple
