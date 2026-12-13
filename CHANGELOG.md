@@ -116,3 +116,26 @@ and reduce unnecessary network usage.
 - Kept weather code mapping inside WeatherIcon.
 - Separated weather presentation from application state.
 - Split SVG elements into smaller reusable components.
+
+## 2026-12-13 — Saved locations and weather refresh
+
+### Implemented
+
+- Added saved locations management using useReducer.
+- Created a reusable useLocalStorage hook.
+- Added persistent storage for saved cities.
+- Prevented duplicate locations.
+- Implemented individual weather refresh.
+- Added automatic refresh on page load.
+- Added independent loading and error states.
+- Added the last update time.
+- Implemented request cancellation with AbortController.
+- Added responsive saved location cards.
+
+### Decisions
+
+- Used useReducer for centralized location management.
+- Used useEffect for automatic localStorage synchronization.
+- Separated SavedLocationCard from SavedLocations.
+- Used coordinates as unique location identifiers.
+- Selected a vertical layout inspired by Apple Weather.

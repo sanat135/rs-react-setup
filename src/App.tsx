@@ -1,14 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { locationsReducer } from './reducers/locationsReducer';
+import type { SavedLocation } from './types/weather';
 import { SearchBar } from './components/SearchBar';
 import { WeatherIcon } from './components/WeatherIcon';
 import type { Units } from './types/weather';
 import { searchCity, getCurrentWeather } from './services/weatherApi';
 import './styles.css';
+import { SavedLocations } from './components/SavedLocations';
 
 interface WeatherResult {
   city: string;
   temperature: number;
   code: number;
+  latitude: number;
+  longitude: number;
+  fetchedAt: number;
 }
 interface WeatherActions {
   setWeather: (value: WeatherResult | null) => void;
@@ -40,6 +47,9 @@ async function loadWeather(
         city: location.name,
         temperature: weather.current.temperature_2m,
         code: weather.current.weather_code,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        fetchedAt: Date.now(),
       });
     }
   } catch (err) {
@@ -62,9 +72,11 @@ function formatTemperature(temperature: number, units: Units): string {
 interface WeatherCardProps {
   weather: WeatherResult;
   units: Units;
+  isSaved: boolean;
+  onSave: () => void;
 }
 
-function WeatherCard({ weather, units }: WeatherCardProps) {
+function WeatherCard({ weather, units, isSaved, onSave }: WeatherCardProps) {
   return (
     <div className="weather-card">
       <h2 className="weather-city">{weather.city}</h2>
@@ -74,11 +86,80 @@ function WeatherCard({ weather, units }: WeatherCardProps) {
       <p className="weather-temperature">{formatTemperature(weather.temperature, units)}</p>
 
       <p className="weather-description">Current temperature</p>
+
+      <button
+        type="button"
+        className={isSaved ? 'save-button saved' : 'save-button'}
+        disabled={isSaved}
+        onClick={onSave}
+      >
+        {isSaved ? '✓ Saved' : '+ Save location'}
+      </button>
     </div>
   );
 }
 
-export function App() {
+function createSavedLocation(weather: WeatherResult, units: Units): SavedLocation {
+  return {
+    id: `${weather.latitude}-${weather.longitude}`,
+    name: weather.city,
+    latitude: weather.latitude,
+    longitude: weather.longitude,
+    units,
+    weather: {
+      tempC: weather.temperature,
+      code: weather.code,
+      fetchedAt: weather.fetchedAt,
+    },
+    status: 'success',
+  };
+}
+
+function useSavedLocations() {
+  const [initialLocations, saveLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-locations',
+    [],
+  );
+
+  const [locations, dispatch] = useReducer(locationsReducer, initialLocations);
+
+  const [initialSet] = useState(() => new Set(initialLocations));
+
+  useEffect(() => {
+    saveLocations(locations);
+  }, [locations, saveLocations]);
+
+  function addLocation(weather: WeatherResult, units: Units) {
+    dispatch({
+      type: 'ADD_LOCATION',
+      payload: createSavedLocation(weather, units),
+    });
+  }
+
+  function removeLocation(id: string) {
+    dispatch({
+      type: 'REMOVE_LOCATION',
+      payload: id,
+    });
+  }
+
+  const updateLocation = useCallback((location: SavedLocation) => {
+    dispatch({
+      type: 'UPDATE_LOCATION',
+      payload: location,
+    });
+  }, []);
+
+  return {
+    locations,
+    addLocation,
+    removeLocation,
+    updateLocation,
+    initialLocations: initialSet,
+  };
+}
+
+function useWeatherSearch() {
   const [search, setSearch] = useState<SearchParams | null>(null);
   const [weather, setWeather] = useState<WeatherResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -98,24 +179,51 @@ export function App() {
     return () => controller.abort();
   }, [search]);
 
+  function handleSearch(city: string, units: Units) {
+    setWeather(null);
+    setSearch({ city, units });
+  }
+
+  return {
+    search,
+    weather,
+    loading,
+    error,
+    handleSearch,
+  };
+}
+
+export function App() {
+  const { search, weather, loading, error, handleSearch } = useWeatherSearch();
+  const saved = useSavedLocations();
+
   return (
     <main>
       <h1>Weather Dashboard</h1>
 
-      <SearchBar
-        onSearch={(city, units) => {
-          setWeather(null);
-          setSearch({ city, units });
-        }}
-      />
+      <SearchBar onSearch={handleSearch} />
 
       {loading && <output>Loading weather...</output>}
 
       {error && <p role="alert">{error}</p>}
 
       {weather && search && !loading && !error && (
-        <WeatherCard weather={weather} units={search.units} />
+        <WeatherCard
+          weather={weather}
+          units={search.units}
+          isSaved={saved.locations.some(
+            (item) => item.id === `${weather.latitude}-${weather.longitude}`,
+          )}
+          onSave={() => saved.addLocation(weather, search.units)}
+        />
       )}
+
+      <SavedLocations
+        locations={saved.locations}
+        onRemove={saved.removeLocation}
+        onUpdate={saved.updateLocation}
+        initialLocations={saved.initialLocations}
+      />
     </main>
   );
 }
