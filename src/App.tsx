@@ -193,6 +193,20 @@ function useWeatherSearch() {
   };
 }
 
+function ErrorTrigger() {
+  const [shouldThrow, setShouldThrow] = useState(false);
+
+  if (shouldThrow) {
+    throw new Error('Weather Dashboard: test render error');
+  }
+
+  return (
+    <button type="button" className="error-trigger" onClick={() => setShouldThrow(true)}>
+      Throw error
+    </button>
+  );
+}
+
 export function App() {
   const { search, weather, loading, error, handleSearch } = useWeatherSearch();
   const saved = useSavedLocations();
@@ -224,6 +238,8 @@ export function App() {
         onUpdate={saved.updateLocation}
         initialLocations={saved.initialLocations}
       />
+
+      <ErrorTrigger />
     </main>
   );
 }

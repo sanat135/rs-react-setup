@@ -139,3 +139,21 @@ and reduce unnecessary network usage.
 - Separated SavedLocationCard from SavedLocations.
 - Used coordinates as unique location identifiers.
 - Selected a vertical layout inspired by Apple Weather.
+
+## 2026-12-13 — Error Boundary implementation
+
+### Implemented
+
+- Added a class-based ErrorBoundary component.
+- Implemented fallback UI with a dark theme.
+- Added error logging via componentDidCatch.
+- Added a Throw error button for demonstration.
+- Implemented recovery using the Try again button.
+
+### Decisions
+
+- Used an application-level Error Boundary.
+- Selected a fallback card matching the dashboard design.
+- Triggered errors during rendering instead of directly
+  inside event handlers.
+- Used state reset for recovery without reloading the page.
