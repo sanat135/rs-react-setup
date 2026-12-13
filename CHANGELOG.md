@@ -157,3 +157,30 @@ and reduce unnecessary network usage.
 - Triggered errors during rendering instead of directly
   inside event handlers.
 - Used state reset for recovery without reloading the page.
+
+## 2026-12-13 — Unit and integration testing
+
+### Implemented
+
+- Added unit tests for weather API services.
+- Added tests for the locations reducer.
+- Added tests for the useLocalStorage hook.
+- Added tests for SearchBar and WeatherIcon.
+- Added tests for saved locations and individual weather refresh.
+- Added ErrorBoundary and recovery tests.
+- Added integration tests for the main application.
+- Tested request cancellation and error handling.
+
+### Decisions
+
+- Used Vitest and React Testing Library.
+- Mocked external API requests.
+- Tested user interactions and component behavior.
+- Used integration tests to verify interactions between components.
+
+### Coverage results
+
+- Statements: 98.27%
+- Branches: 92.15%
+- Functions: 98.27%
+- Lines: 98.07%
