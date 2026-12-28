@@ -1,20 +1,53 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
-export function App() {
+import { useEffect } from 'react';
+import { Provider } from 'react-redux';
+import { HashRouter, Route, Routes } from 'react-router';
+import { Header } from './components/Header';
+import { CartSummary } from './components/CartSummary';
+import { ThemeProvider } from './context/ThemeContext';
+import { useCartStorage } from './hooks/useCartStorage';
+import { useAppDispatch } from './hooks/useStore';
+import { fetchProducts } from './store/productsSlice';
+import { HomePage } from './pages/HomePage';
+import { CartPage } from './pages/CartPage';
+import { AboutPage } from './pages/AboutPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import './styles.css';
+
+function Shop() {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    void dispatch(fetchProducts());
+  }, [dispatch]);
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <Header />
+
+      <main className="container main-content">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+
+      <CartSummary />
+    </>
+  );
+}
+
+export function App() {
+  const appStore = useCartStorage();
+
+  return (
+    <Provider store={appStore}>
+      <ThemeProvider>
+        <HashRouter>
+          <Shop />
+        </HashRouter>
+      </ThemeProvider>
+    </Provider>
   );
 }
