@@ -3,36 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 
-const product = {
-  id: 1,
-  title: 'Wireless Headphones',
-  price: 49.99,
-  description: 'Premium headphones',
-  category: 'electronics',
-  image: '/headphones.png',
-  rating: {
-    rate: 4.8,
-    count: 120,
-  },
-};
-
-const products = [
-  product,
-  {
-    ...product,
-    id: 2,
-    title: 'Black Jacket',
-    category: 'clothing',
-    price: 75,
-  },
-];
-
-function mockProducts() {
-  return {
-    ok: true,
-    json: () => Promise.resolve(products),
-  };
-}
+import { mockProducts } from './mockProducts';
 
 beforeEach(() => {
   localStorage.clear();

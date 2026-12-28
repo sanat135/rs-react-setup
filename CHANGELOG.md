@@ -103,3 +103,58 @@ technical concepts and planning implementation steps.
 - Add unit and integration tests.
 - Add Playwright end-to-end tests.
 - Deploy the application.
+
+## 2026-12-28 — Redux Toolkit implementation
+
+- Configured Redux Toolkit and React Redux.
+- Implemented separate products and cart slices.
+- Implemented asynchronous product fetching with createAsyncThunk.
+- Added loading, success and error states.
+- Implemented memoized selectors using createSelector.
+- Added typed Redux hooks.
+- Implemented immutable cart updates.
+
+## 2026-12-28 — User interface and persistence
+
+- Implemented responsive product catalog.
+- Added product search and category filtering.
+- Implemented shopping cart quantity controls.
+- Added persistent cart summary.
+- Implemented light and dark themes using Context API.
+- Added localStorage persistence for cart and theme.
+- Added React Router navigation using HashRouter.
+- Implemented About and Not Found pages.
+
+## 2026-12-28 — Testing
+
+- Implemented 41 unit and integration tests using Vitest
+  and React Testing Library.
+- Implemented 13 Playwright end-to-end tests.
+- Used mocked API responses for deterministic testing.
+- Tested cart actions, selectors and price calculations.
+- Tested theme switching and persistence.
+- Tested navigation and cart restoration.
+- Tested network errors and retry behavior.
+
+### Verification results
+
+- Unit and integration tests: 41 passed.
+- Playwright E2E tests: 13 passed.
+- Production build: passed.
+- AI coaching harness verification: passed.
+
+## 2026-12-28 — Deployment
+
+- Deployed the production build to Netlify.
+- Verified product loading, cart quantity updates,
+  navigation and persistence after page reload.
+
+Deployment:
+https://sensational-frangollo-aaef31.netlify.app/
+
+### AI assistance
+
+AI assisted with architecture explanations, implementation
+code, test generation, debugging and deployment verification.
+The implementation and architectural decisions will be
+discussed during the mentor review session.
